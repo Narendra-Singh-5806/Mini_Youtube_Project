@@ -1,0 +1,12 @@
+{
+  "name": "project_miniyoutube",
+  "version": "1.0.0",
+  "description": "a project to learn the backend",
+  "license": "ISC",
+  "author": "narendra",
+  "type": "commonjs",
+  "main": "backend.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
