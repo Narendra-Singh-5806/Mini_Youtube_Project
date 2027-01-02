@@ -22,7 +22,7 @@ const registerUser = asyncHandler(async (req, res, next) => {
         throw new apiError(400, "All fields are required");
     }
 
-    const existedUser = User.findOne({
+    const existedUser = await User.findOne({
         $or: [{ username }, { email }]
     });
 
@@ -30,7 +30,7 @@ const registerUser = asyncHandler(async (req, res, next) => {
         throw new ApiError(409, "User already exists with this username or email");
     }
 
-    const avatarLocalPath = req.files?.avatar[0]?.path;
+    const avatarLocalPath = req.files?.avatar?.[0]?.path;
     const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
 
     if(!avatarLocalPath){
@@ -38,13 +38,16 @@ const registerUser = asyncHandler(async (req, res, next) => {
     }
 
     const avatar = await uploadOnCloudinary(avatarLocalPath);
-    const coverImage = await uploadOnCloudinary(coverImageLocalPath);
+    let coverImage;
+    if(coverImageLocalPath){
+        coverImage = await uploadOnCloudinary(coverImageLocalPath);
+    }
 
     if(!avatar){
         throw new ApiError(400, "Avatar image upload failed");
     }
 
-    const user = awaitUser.create({
+    const user = await User.create({
         fullname,
         avatar: avatar.url,
         coverImage: coverImage?.url || "",
@@ -57,7 +60,7 @@ const registerUser = asyncHandler(async (req, res, next) => {
         "-password -refreshToken"
     );
 
-    if(createdUser){
+    if(!createdUser){
         throw new ApiError(500, "User creation failed");
     }
 

@@ -1,0 +1,40 @@
+$kind: http-request
+name: http://localhost:8000/api/v1/users/register
+description: ""
+url: "{{server}}/users/register"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: fullname
+      value: "narendra "
+      description: ""
+      disabled: false
+    - type: text
+      key: email
+      value: ns.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: "12345"
+      description: ""
+      disabled: false
+    - type: text
+      key: username
+      value: narens
+      description: ""
+      disabled: false
+    - type: file
+      key: avatar
+      src:
+        - /C:/Users/narendra singh/OneDrive/Pictures/demo-dress.jpeg
+      description: ""
+      disabled: false
+    - type: file
+      key: ""
+      src: []
+      description: ""
+      disabled: true
+order: 1000
